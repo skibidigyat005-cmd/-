@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Glitch Effect</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 60px;
+      position: relative;
+      animation: glitch 0.2s infinite;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(-2px, -2px); }
+      60% { transform: translate(2px, 2px); }
+      80% { transform: translate(2px, -2px); }
+      100% { transform: translate(0, 0); }
+    }
+  </style>
+</head>
+<body>
+
+<h1>НАЕБАЛ</h1>
+
+<script>
+  // безопасное мерцание фона
+  setInterval(() => {
+    document.body.style.background =
+      Math.random() > 0.5 ? "black" : "#111";
+  }, 200);
+
+  // лёгкая нагрузка (контролируемая)
+  setInterval(() => {
+    console.log("tick");
+  }, 100);
+</script>
+
+</body>
+</html>
